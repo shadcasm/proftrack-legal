@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Data Deletion — ProfTrack</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-top: #11203f;
+      --surface: rgba(17, 26, 46, 0.88);
+      --surface-soft: rgba(30, 41, 59, 0.65);
+      --border: rgba(96, 165, 250, 0.24);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #2563eb;
+      --teal: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% -10%, var(--bg-top) 0%, var(--bg) 52%, #050811 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .nav-pill.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: #bae6fd;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 12px; color: #dbe5f3; font-size: 0.95rem; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      color: #dbe5f3;
+      font-size: 0.94rem;
+    }
+    li { margin-bottom: 7px; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+    .badge.teal {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.35);
+      color: #5eead4;
+    }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(14, 116, 144, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      vertical-align: top;
+    }
+    th {
+      color: #93c5fd;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .btn-primary {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 28px;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      h1 { font-size: 1.45rem; }
+      th, td { padding: 8px 6px; font-size: 0.84rem; }
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path fill="#A8C7FA" d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+  <path fill="#38BDF8" d="M19 2L20.2 4.8L23 6L20.2 7.2L19 10L17.8 7.2L15 6L17.8 4.8L19 2Z"/>
+</svg></div>
+        <div>
+          <div class="brand-name">ProfTrack</div>
+          <div class="brand-sub">Account &amp; Data Deletion Request</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a class="nav-pill" href="index.html">Privacy Policy</a>
+        <a class="nav-pill active" href="delete-account.html">Account &amp; Data Deletion</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1>Delete Your ProfTrack Account &amp; Data</h1>
+      <p>
+        This page provides instructions for deleting your local data and requesting permanent deletion of your
+        <strong>ProfTrack</strong> (<code>com.proftrack.app</code>) account managed by developer <strong>Shadab Khan</strong>.
+      </p>
+      <div class="meta-row">
+        <span class="badge">App: ProfTrack</span>
+        <span class="badge teal">Processed within 7 Business Days</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Option 1: Delete Local Data Directly Inside the App (Instant)</h2>
+      <ol>
+        <li>Open <strong>ProfTrack</strong> on your Android device.</li>
+        <li>Tap the <strong>Settings</strong> gear icon in the top-right corner.</li>
+        <li>Open <strong>Account &amp; License</strong>.</li>
+        <li>Tap <strong>Delete Data</strong> and confirm.</li>
+      </ol>
+      <p>
+        This immediately wipes all locally stored lectures, coaching rate cards, schedules, payment ledger entries,
+        optional birth date, and bank/UPI settings from your phone, disconnects any linked Google Sheet, and signs you out.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Option 2: Request Complete Account Deletion Online</h2>
+      <p>
+        To permanently delete your Firebase Authentication account record and associated app-side entitlement metadata
+        (even if you have already uninstalled the app), send a deletion request from the Google email address you used to sign in:
+      </p>
+      <ol>
+        <li>Click the button below or email <a href="mailto:contactshadabahmed@gmail.com">contactshadabahmed@gmail.com</a>.</li>
+        <li>Use the subject line: <strong>Delete ProfTrack Account</strong>.</li>
+        <li>Include your signed-in Google email address (and optional Account ID from Settings if available).</li>
+      </ol>
+      <a class="btn-primary" href="mailto:contactshadabahmed@gmail.com?subject=Delete%20ProfTrack%20Account&body=Hi%20Shadab%2C%0A%0APlease%20permanently%20delete%20my%20ProfTrack%20account%20and%20associated%20cloud%20account%20data.%0A%0ASigned-in%20Google%20Email%3A%20%0AOptional%20Account%20ID%3A%20%0A%0AThank%20you.">
+        Request Account Deletion via Email
+      </a>
+      <p style="margin-top: 12px; font-size: 0.86rem; color: var(--muted);">
+        All verified account deletion requests are completed and confirmed via email within <strong>7 business days</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>What Data Is Deleted vs. Retained</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Action Upon Deletion</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Firebase Auth Profile &amp; Account ID</strong></td>
+            <td><strong>Permanently Deleted</strong></td>
+            <td>Name, email address, Google UID, and app-side trial/entitlement records are permanently erased within 7 business days.</td>
+          </tr>
+          <tr>
+            <td><strong>Local Workspace Data</strong></td>
+            <td><strong>Deleted on Device</strong></td>
+            <td>Lectures, schedules, rate cards, and bank details are erased immediately via in-app <em>Delete Data</em> or when you uninstall ProfTrack.</td>
+          </tr>
+          <tr>
+            <td><strong>Your Exported PDFs &amp; Google Sheets</strong></td>
+            <td><strong>Under Your Control</strong></td>
+            <td>Files saved to your phone&rsquo;s Downloads folder or synced to your personal Google Drive remain yours until you delete them directly.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Play Billing Receipts</strong></td>
+            <td><strong>Retained by Google Play</strong></td>
+            <td>Transaction records processed by Google Play are retained by Google as required by applicable tax, billing, and anti-fraud laws.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Active Subscriptions:</strong> Deleting your ProfTrack account does not automatically cancel an active
+        Google Play subscription. To stop recurring charges, cancel in
+        <strong>Google Play Store &rarr; Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions &rarr; ProfTrack</strong>.
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 ProfTrack &bull; Developed by Shadab Khan &bull; <a href="index.html">Back to Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>
